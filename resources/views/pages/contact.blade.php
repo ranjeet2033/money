@@ -2,7 +2,7 @@
 
 @php
     $siteName = \App\Models\Setting::get('site_name', 'Foundida');
-    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 87505 30252');
+    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 72176 45059');
     $cleanPhone = preg_replace('/[^0-9+]/', '', $contactPhone);
     $whatsappPhone = preg_replace('/[^0-9]/', '', $contactPhone); // For wa.me link
     $contactEmail = \App\Models\Setting::get('contact_email', 'hello@foundida.com');
@@ -111,9 +111,15 @@
                             </div>
                             <h4 class="text-emerald-950 font-bold text-base mb-1 font-serif">Message Received!</h4>
                             <p class="text-emerald-800 text-xs leading-relaxed mb-4">{{ session('callback_success') }}</p>
+                            @if(session('whatsapp_url'))
+                                <a href="{{ session('whatsapp_url') }}" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition-all">
+                                    <i class="fab fa-whatsapp text-sm"></i>
+                                    <span>Continue on WhatsApp</span>
+                                </a>
+                            @endif
                         </div>
                     @else
-                        <form action="{{ route('callback.store') }}" method="POST" class="space-y-6">
+                        <form action="{{ route('callback.store') }}" method="POST" class="space-y-6" onsubmit="const btn = this.querySelector('button[type=submit]'); if(btn){ btn.innerHTML='<i class=\'fas fa-spinner fa-spin mr-1\'></i> Connecting to WhatsApp...'; btn.style.opacity='0.85'; }">
                             @csrf
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <!-- Full Name -->

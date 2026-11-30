@@ -122,6 +122,11 @@ Route::get('/diy-documents', function () {
     return view('pages.diy-documents', compact('documents'));
 });
 
+Route::get('/partner', function () {
+    $categories = \App\Models\ServiceCategory::with('services')->get();
+    return view('pages.partner', compact('categories'));
+})->name('partner');
+
 Route::get('/pricing', function () {
     $packages = \App\Models\Package::where('is_active', true)->orderBy('sort_order')->get();
 
@@ -463,7 +468,7 @@ Route::get('/sitemap.xml', function () {
 
     // Static Pages
     $pages = [
-        '/', '/about', '/contact', '/pricing', '/packages', '/diy-documents', '/vakeel-search', '/funding-opportunities'
+        '/', '/about', '/contact', '/pricing', '/packages', '/partner', '/diy-documents', '/vakeel-search', '/funding-opportunities'
     ];
     foreach ($pages as $page) {
         $xml .= '<url><loc>' . $baseUrl . $page . '</loc><changefreq>weekly</changefreq><priority>' . ($page === '/' ? '1.0' : '0.8') . '</priority></url>';

@@ -75,7 +75,18 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/services/business-registration/private-limited-company');
         $response->assertStatus(200);
-        $response->assertSee('Request a Call Back');
+        $response->assertSee('Get Instant Call Back');
+    }
+
+    /**
+     * Test that the partner page loads successfully.
+     */
+    public function test_partner_page_loads(): void
+    {
+        $response = $this->get('/partner');
+        $response->assertStatus(200);
+        $response->assertSee('Foundida Digital Partner Program');
+        $response->assertSee('20%');
     }
 }
 

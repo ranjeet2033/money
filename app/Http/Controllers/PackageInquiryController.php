@@ -52,8 +52,35 @@ class PackageInquiryController extends Controller
             }
         });
 
-        return redirect()->back()
-            ->with('package_inquiry_success', 'Thank you! Your inquiry has been received. Our team will contact you shortly regarding the package.');
+        // WhatsApp direct lead routing
+        $waNumber = '917217645059';
+        $package = Package::where('slug', $validated['package_slug'])->first();
+        $packageName = $package ? $package->name : ucwords(str_replace(['-', '_'], ' ', $validated['package_slug']));
+
+        $waText = "Namaste Foundida Team,\n"
+            . "I am interested in your Package.\n\n"
+            . "📦 *Package:* " . $packageName . "\n"
+            . "👤 *Name:* " . $validated['name'] . "\n"
+            . "📱 *Phone:* +91 " . $validated['phone'] . "\n"
+            . "✉️ *Email:* " . $validated['email'] . "\n";
+        if (!empty($validated['notes'])) {
+            $waText .= "💬 *Notes:* " . $validated['notes'] . "\n";
+        }
+        $waText .= "\nPlease share full package details and onboarding process.";
+
+        $waUrl = "https://wa.me/{$waNumber}?text=" . rawurlencode($waText);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Thank you! Your inquiry has been received. Redirecting to WhatsApp...',
+                'whatsapp_url' => $waUrl,
+            ]);
+        }
+
+        return redirect()->away($waUrl)
+            ->with('package_inquiry_success', 'Thank you! Your inquiry has been received. Our team will contact you shortly regarding the package.')
+            ->with('whatsapp_url', $waUrl);
     }
 
     /**

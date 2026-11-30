@@ -1,5 +1,5 @@
 @php
-    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 87505 30252');
+    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 72176 45059');
     $cleanPhone = preg_replace('/[^0-9+]/', '', $contactPhone);
 @endphp
 @extends('layouts.app')
@@ -26,7 +26,7 @@
   },
   "contactPoint": {
     "@@type": "ContactPoint",
-    "telephone": "{{ \App\Models\Setting::get('contact_phone', '+91 87505 30252') }}",
+    "telephone": "{{ \App\Models\Setting::get('contact_phone', '+91 72176 45059') }}",
     "contactType": "customer service"
   },
   "sameAs": [
@@ -60,6 +60,13 @@
         flex-direction: column;
         gap: 20px;
         align-items: center;
+        width: 100%;
+    }
+    .hero-custom-col-left {
+        width: 100%;
+    }
+    .hero-custom-col-right {
+        width: 100%;
     }
     @media (min-width: 768px) {
         .hero-custom-grid {
@@ -143,7 +150,7 @@
 </style>
 
 <section class="hero-bg-pattern relative py-8 md:py-[60px] overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 relative z-10">
         <!-- HARDCODED FLEXBOX GRID -->
         <div class="hero-custom-grid">
             
@@ -159,13 +166,13 @@
                 
                 <!-- Headline -->
                 <h1 class="hero-heading font-extrabold mb-3 tracking-tight font-serif text-white">
-                    <span class="block mb-1">Everything Your Business Needs,</span>
-                    <span class="block text-[#f5a623]">All in One Place.</span>
+                    <span class="block mb-1">Legal, Compliance &amp;</span>
+                    <span class="block text-[#f5a623]">Full-Stack Tech Platform.</span>
                 </h1>
                 
                 <!-- Subheadline & Main Service Tags -->
                 <p class="hero-subheading mb-4 leading-relaxed font-medium text-gray-300 max-w-[580px]">
-                    Select a service below or speak with our incorporation & legal specialists:
+                    From Company Incorporation, GST &amp; Trademarks to Custom Cloud Websites, Billing Softwares &amp; AI Agents. Everything your business needs in one place.
                 </p>
 
                 <!-- Strict 2-Column Rectangular Service Tags Grid (All Devices) -->
@@ -209,9 +216,9 @@
             </div>
             
             <!-- RIGHT COLUMN: Modern Glassmorphic Consultation Form Card -->
-            <div class="hero-custom-col-right w-full flex flex-col items-center justify-center mt-6 md:mt-0 relative">
+            <div class="hero-custom-col-right w-full flex flex-col items-center justify-center mt-6 md:mt-0 relative px-0">
                 
-                <div id="heroConsultationForm" class="w-full max-w-[330px] rounded-2xl p-5 md:p-6 relative z-20 transition-all duration-300" style="background: rgba(255, 255, 255, 0.97); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);">
+                <div id="heroConsultationForm" class="w-full max-w-full sm:max-w-[420px] md:max-w-[360px] lg:max-w-[390px] rounded-2xl p-4 sm:p-5 md:p-6 relative z-20 transition-all duration-300" style="background: rgba(255, 255, 255, 0.97); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);">
                     
                     <!-- Form Header -->
                     <div class="mb-4 text-left">
@@ -229,10 +236,16 @@
                                 ✓
                             </div>
                             <h4 class="text-emerald-950 font-bold text-sm mb-1 font-serif">Request Received!</h4>
-                            <p class="text-emerald-800 text-xs leading-relaxed">{{ session('callback_success') }}</p>
+                            <p class="text-emerald-800 text-xs leading-relaxed mb-3">{{ session('callback_success') }}</p>
+                            @if(session('whatsapp_url'))
+                                <a href="{{ session('whatsapp_url') }}" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition-all">
+                                    <i class="fab fa-whatsapp text-sm"></i>
+                                    <span>Continue on WhatsApp</span>
+                                </a>
+                            @endif
                         </div>
                     @else
-                        <form action="{{ route('callback.store') }}" method="POST" class="space-y-3.5">
+                        <form action="{{ route('callback.store') }}" method="POST" class="space-y-3.5" onsubmit="const btn = this.querySelector('button[type=submit]'); if(btn){ btn.innerHTML='<i class=\'fas fa-spinner fa-spin mr-1\'></i> Connecting to WhatsApp...'; btn.style.opacity='0.85'; }">
                             @csrf
                             
                             <!-- Full Name -->
@@ -379,12 +392,21 @@
         <!-- Modal Body (Form) -->
         <div class="p-6 md:p-8">
             @if(session('callback_success'))
-                <div class="mb-4 p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs rounded-xl font-medium">
-                    ✓ {{ session('callback_success') }}
+                <div class="mb-4 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-xl font-medium text-center">
+                    <div class="w-10 h-10 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-2 font-bold text-base">
+                        ✓
+                    </div>
+                    <p class="font-bold text-sm mb-1">Request Received!</p>
+                    <p class="mb-3">{{ session('callback_success') }}</p>
+                    @if(session('whatsapp_url'))
+                        <a href="{{ session('whatsapp_url') }}" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition-all">
+                            <i class="fab fa-whatsapp text-sm"></i> Continue on WhatsApp
+                        </a>
+                    @endif
                 </div>
             @endif
             
-            <form action="{{ route('callback.store') }}" method="POST" class="space-y-4">
+            <form action="{{ route('callback.store') }}" method="POST" class="space-y-4" onsubmit="const btn = this.querySelector('button[type=submit]'); if(btn){ btn.innerHTML='<i class=\'fas fa-spinner fa-spin mr-1\'></i> Connecting to WhatsApp...'; btn.style.opacity='0.85'; }">
                 @csrf
                 <div>
                     <label class="block text-[10px] font-bold text-gray-500 mb-1 uppercase tracking-wider">Your Name</label>
@@ -874,9 +896,7 @@
                 return [
                     'title' => $svc->name_en,
                     'sub' => $svc->category ? strtoupper($svc->category->name) : 'LEGAL SERVICE',
-                    'desc' => $svc->time ? "Processing Time: {$svc->time}" : 'Complete legal processing and compliance.',
-                    'price' => $svc->price ?: '₹999',
-                    'old_price' => $svc->old_price,
+                    'desc' => $svc->best_for_en ?: 'Complete legal processing and dedicated expert assistance.',
                     'badge' => $svc->badge_en ?: $svc->badge_hi,
                     'link' => "/services/{$catSlug}/{$svc->slug}",
                     'icon' => $iconMap[$svc->id % count($iconMap)],
@@ -908,16 +928,12 @@
                 <p class="card-desc text-[13px] text-gray-500 mb-[20px] flex-grow leading-relaxed hidden md:block relative z-10">{{ $card['desc'] }}</p>
                 <div class="flex items-center justify-between border-t border-gray-100/80 pt-[16px] relative z-10">
                     <div class="flex flex-col">
-                        <span class="card-price-label text-[10px] text-gray-400 font-bold uppercase">From</span>
-                        <div class="flex items-center gap-1 flex-wrap">
-                            @if(!empty($card['old_price']))
-                                <span class="text-[11px] text-gray-400 line-through font-medium">{{ $card['old_price'] }}</span>
-                            @endif
-                            <span class="card-price text-[18px] font-extrabold text-[#0B1F3A]">{{ $card['price'] }}</span>
-                        </div>
+                        <span class="card-price-label text-[10px] text-gray-400 font-bold uppercase">Pricing</span>
+                        <span class="text-[13px] font-extrabold text-[#D4A843]">Quote on Enquiry</span>
                     </div>
-                    <span class="card-arrow w-9 h-9 rounded-full bg-[#D4A843] flex items-center justify-center text-[#0B1F3A] shadow-sm hover:scale-105 hover:bg-[#E8B96A] transition-all">
-                        <svg class="w-4 h-4 text-[#0B1F3A]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B1F3A] group-hover:bg-[#D4A843] text-white group-hover:text-[#0B1F3A] text-xs font-bold transition-all shadow-sm">
+                        <span>Enquire</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </span>
                 </div>
             </div>
@@ -966,9 +982,7 @@
                 return [
                     'title' => $svc->name_en,
                     'sub' => 'TECH SERVICE',
-                    'desc' => $svc->time ? "Delivery Time: {$svc->time}" : 'Scalable, fast tech solutions.',
-                    'price' => $svc->price ?: '₹2,999',
-                    'old_price' => $svc->old_price,
+                    'desc' => $svc->best_for_en ?: 'Scalable, modern and production-ready tech solutions.',
                     'badge' => $svc->badge_en ?: $svc->badge_hi,
                     'link' => "/services/{$catSlug}/{$svc->slug}",
                     'icon' => $iconMap[$svc->id % count($iconMap)],
@@ -976,8 +990,8 @@
             })->toArray();
         } else {
             $techCards = [
-                ['title'=>'Website Development','sub'=>'UI/UX & Frontend','desc'=>'Professional, mobile-friendly websites. 5-page to full custom builds.','price'=>'₹2,999','link'=>'/services/tech-services/website-development','icon'=>'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9'],
-                ['title'=>'Mobile App','sub'=>'iOS & Android','desc'=>'Native Flutter/React Native apps with beautiful UI and scalable backends.','price'=>'₹9,999','link'=>'/services/tech-services/mobile-app-development','icon'=>'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'],
+                ['title'=>'Website Development','sub'=>'UI/UX & Frontend','desc'=>'Professional, mobile-friendly websites. 5-page to full custom builds.','link'=>'/services/tech-services/website-development','icon'=>'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9'],
+                ['title'=>'Mobile App','sub'=>'iOS & Android','desc'=>'Native Flutter/React Native apps with beautiful UI and scalable backends.','link'=>'/services/tech-services/mobile-app-development','icon'=>'M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z'],
             ];
         }
         @endphp
@@ -999,16 +1013,12 @@
                 <p class="card-desc text-[13px] text-gray-500 mb-[20px] flex-grow leading-relaxed hidden md:block relative z-10">{{ $card['desc'] }}</p>
                 <div class="flex items-center justify-between border-t border-gray-100/80 pt-[16px] relative z-10">
                     <div class="flex flex-col">
-                        <span class="card-price-label text-[10px] text-gray-400 font-bold uppercase">From</span>
-                        <div class="flex items-center gap-1 flex-wrap">
-                            @if(!empty($card['old_price']))
-                                <span class="text-[11px] text-gray-400 line-through font-medium">{{ $card['old_price'] }}</span>
-                            @endif
-                            <span class="card-price text-[18px] font-extrabold text-[#0B1F3A]">{{ $card['price'] }}</span>
-                        </div>
+                        <span class="card-price-label text-[10px] text-gray-400 font-bold uppercase">Pricing</span>
+                        <span class="text-[13px] font-extrabold text-[#D4A843]">Quote on Enquiry</span>
                     </div>
-                    <span class="card-arrow w-9 h-9 rounded-full bg-[#D4A843] flex items-center justify-center text-[#0B1F3A] shadow-sm hover:scale-105 hover:bg-[#E8B96A] transition-all">
-                        <svg class="w-4 h-4 text-[#0B1F3A]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0B1F3A] group-hover:bg-[#D4A843] text-white group-hover:text-[#0B1F3A] text-xs font-bold transition-all shadow-sm">
+                        <span>Enquire</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                     </span>
                 </div>
             </div>
@@ -1026,6 +1036,189 @@
                     <svg class="w-4.5 h-4.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </span>
             </a>
+        </div>
+    </div>
+</section>
+
+<!-- 4B. TECH BLUEPRINTS & ENGINEERING STACK (FROM VIVEKTECH) -->
+<section class="py-12 md:py-[64px] relative overflow-hidden" style="background-color: #081528 !important; color: #ffffff !important; border-top: 1px solid rgba(255, 255, 255, 0.1) !important;">
+    <!-- Ambient Tech Glow -->
+    <div class="absolute top-1/4 left-1/4 w-[450px] h-[450px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%); filter: blur(60px);"></div>
+    <div class="absolute bottom-10 right-10 w-[400px] h-[400px] rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(212, 168, 67, 0.12) 0%, transparent 70%); filter: blur(60px);"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-10 md:mb-14 space-y-2">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono uppercase tracking-widest shadow-sm" style="background-color: rgba(59, 130, 246, 0.15) !important; border: 1px solid rgba(96, 165, 250, 0.4) !important; color: #93c5fd !important;">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>Production Architecture &amp; Deployments</span>
+            </div>
+            <h2 class="text-2xl md:text-4xl font-extrabold tracking-tight font-serif" style="color: #ffffff !important;">
+                Engineered Solutions &amp; System <span style="background: linear-gradient(to right, #60a5fa, #a5b4fc, #D4A843); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Blueprints</span>
+            </h2>
+            <p class="text-xs md:text-base max-w-2xl mx-auto leading-relaxed" style="color: #cbd5e1 !important;">
+                Over <strong style="color: #34d399 !important;">42+ verified commercial deployments</strong> across custom cloud software, high-speed business websites, e-commerce systems, and AI workflows.
+            </p>
+        </div>
+
+        <!-- 4 Architecture Blueprint Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            
+            <!-- Card 1: Multi-Tenant SaaS -->
+            <div class="p-6 md:p-8 rounded-3xl shadow-xl transition-all hover:-translate-y-1 group" style="background-color: #0F2038 !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; color: #ffffff !important;">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-full font-bold" style="background-color: rgba(59, 130, 246, 0.2) !important; color: #93c5fd !important; border: 1px solid rgba(96, 165, 250, 0.3) !important;">
+                        SaaS Architecture
+                    </span>
+                    <span class="text-xs font-mono font-bold" style="color: #34d399 !important;">Sub-100ms API</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-blue-300 transition-colors" style="color: #ffffff !important;">Enterprise Multi-Tenant SaaS Platform</h3>
+                <p class="text-xs md:text-sm leading-relaxed mb-5" style="color: #cbd5e1 !important;">
+                    Engineered modular multi-tenant backend with PostgreSQL schema isolation, Docker containerization, automated subscription billing webhooks, and zero cross-tenant leakage.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2 border-t text-[11px] font-mono" style="border-color: rgba(255, 255, 255, 0.12) !important;">
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Laravel</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Vue.js</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">PostgreSQL</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Docker</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">AWS</span>
+                </div>
+            </div>
+
+            <!-- Card 2: D2C E-Commerce -->
+            <div class="p-6 md:p-8 rounded-3xl shadow-xl transition-all hover:-translate-y-1 group" style="background-color: #0F2038 !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; color: #ffffff !important;">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-full font-bold" style="background-color: rgba(16, 185, 129, 0.2) !important; color: #6ee7b7 !important; border: 1px solid rgba(52, 211, 153, 0.3) !important;">
+                        Omnichannel Commerce
+                    </span>
+                    <span class="text-xs font-mono font-bold" style="color: #34d399 !important;">1-Click UPI</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-emerald-300 transition-colors" style="color: #ffffff !important;">Headless D2C Commerce &amp; Logistics Hub</h3>
+                <p class="text-xs md:text-sm leading-relaxed mb-5" style="color: #cbd5e1 !important;">
+                    High-velocity headless storefront integrated with Indian payment rails (UPI, Razorpay), automated Shiprocket logistics dispatch, and real-time inventory synchronization.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2 border-t text-[11px] font-mono" style="border-color: rgba(255, 255, 255, 0.12) !important;">
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Shopify Plus</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Node.js</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Razorpay</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Shiprocket</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Tailwind CSS</span>
+                </div>
+            </div>
+
+            <!-- Card 3: AI RAG Assistant -->
+            <div class="p-6 md:p-8 rounded-3xl shadow-xl transition-all hover:-translate-y-1 group" style="background-color: #0F2038 !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; color: #ffffff !important;">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-full font-bold" style="background-color: rgba(168, 85, 247, 0.2) !important; color: #d8b4fe !important; border: 1px solid rgba(192, 132, 252, 0.3) !important;">
+                        AI Automation
+                    </span>
+                    <span class="text-xs font-mono font-bold" style="color: #c084fc !important;">Autonomous RAG</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-purple-300 transition-colors" style="color: #ffffff !important;">Autonomous AI RAG Knowledge Agent</h3>
+                <p class="text-xs md:text-sm leading-relaxed mb-5" style="color: #cbd5e1 !important;">
+                    Proprietary vector-indexed retrieval pipeline using pgvector and LLMs, resolving over 70% of tier-1 customer inquiries autonomously with source document citations.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2 border-t text-[11px] font-mono" style="border-color: rgba(255, 255, 255, 0.12) !important;">
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Python</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">FastAPI</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">LangChain</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">pgvector</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Claude API</span>
+                </div>
+            </div>
+
+            <!-- Card 4: Corporate Web Portal -->
+            <div class="p-6 md:p-8 rounded-3xl shadow-xl transition-all hover:-translate-y-1 group" style="background-color: #0F2038 !important; border: 1px solid rgba(255, 255, 255, 0.15) !important; color: #ffffff !important;">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-[11px] font-mono px-2.5 py-1 rounded-full font-bold" style="background-color: rgba(245, 166, 35, 0.2) !important; color: #fcd34d !important; border: 1px solid rgba(245, 166, 35, 0.4) !important;">
+                        High-Speed Web
+                    </span>
+                    <span class="text-xs font-mono font-bold" style="color: #34d399 !important;">98+ PageSpeed</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2 group-hover:text-amber-300 transition-colors" style="color: #ffffff !important;">High-Performance Corporate Web Portal</h3>
+                <p class="text-xs md:text-sm leading-relaxed mb-5" style="color: #cbd5e1 !important;">
+                    Sub-second Core Web Vitals server-rendered corporate portal with decoupled headless CMS for independent marketing updates and hardened static edge deployment.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-2 border-t text-[11px] font-mono" style="border-color: rgba(255, 255, 255, 0.12) !important;">
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Next.js</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">React</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Tailwind CSS</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Vercel</span>
+                    <span class="px-2.5 py-1 rounded-md font-semibold" style="background-color: rgba(255,255,255,0.08) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Cloudflare</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Tech Stack Badges Strip -->
+        <div class="p-5 rounded-2xl flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left shadow-lg" style="background-color: #0F2038 !important; border: 1px solid rgba(255, 255, 255, 0.15) !important;">
+            <div>
+                <span class="text-[11px] font-mono uppercase tracking-widest block font-bold" style="color: #D4A843 !important;">Full Engineering Stack</span>
+                <span class="text-sm font-semibold" style="color: #ffffff !important;">Production-hardened modern frameworks &amp; cloud infrastructure:</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Laravel</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">React</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Next.js</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Flutter</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Python</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">AWS</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">PostgreSQL</span>
+                <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold" style="background-color: rgba(255,255,255,0.1) !important; color: #e2e8f0 !important; border: 1px solid rgba(255,255,255,0.1) !important;">Razorpay</span>
+            </div>
+            <a 
+                href="https://wa.me/917217645059?text={{ rawurlencode('Hi Vivek Sir, I would like to discuss a custom Web / Software development project.') }}"
+                target="_blank"
+                class="px-5 py-2.5 rounded-xl text-white font-extrabold text-xs whitespace-nowrap shadow-md transition-all flex items-center gap-2 hover:brightness-110"
+                style="background: linear-gradient(135deg, #059669 0%, #0d9488 100%) !important;"
+            >
+                <i class="fab fa-whatsapp"></i>
+                <span>Discuss Tech Project</span>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- 4C. FOUNDIDA DIGITAL PARTNER PROGRAM HOMEPAGE BANNER -->
+<section class="py-10 relative overflow-hidden" style="background: linear-gradient(135deg, #022c22 0%, #0B1F3A 60%, #081528 100%) !important; color: #ffffff !important; border-top: 1px solid rgba(255, 255, 255, 0.1) !important; border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="p-6 md:p-8 rounded-3xl shadow-2xl flex flex-col lg:flex-row items-center justify-between gap-6" style="background: rgba(255, 255, 255, 0.08) !important; border: 1px solid rgba(52, 211, 153, 0.4) !important;">
+            
+            <div class="space-y-2 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider" style="background-color: rgba(16, 185, 129, 0.25) !important; color: #6ee7b7 !important; border: 1px solid rgba(52, 211, 153, 0.5) !important;">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                    <span>CSC • Cyber Cafe • Jan Seva Kendra • Accountants</span>
+                </div>
+                <h3 class="text-xl md:text-3xl font-extrabold font-serif" style="color: #ffffff !important;">
+                    अपनी दुकान से Website &amp; Legal Services बेचकर <span style="color: #F5A623 !important;">20% – 30% कमीशन</span> कमाएं!
+                </h3>
+                <p class="text-xs md:text-sm max-w-2xl" style="color: #cbd5e1 !important;">
+                    Zero Investment. Pura technical &amp; legal kaam Foundida karega — aapko har client par instant commission milega. Free shop marketing poster included!
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+                <a 
+                    href="/partner" 
+                    class="px-6 py-3.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all hover:brightness-105"
+                    style="background-color: #D4A843 !important; color: #0B1F3A !important;"
+                >
+                    <i class="fas fa-handshake"></i>
+                    <span>Explore Partner Program</span>
+                </a>
+                <a 
+                    href="https://wa.me/917217645059?text={{ rawurlencode('Namaste Vivek Sir! Mujhe Foundida Digital Partner Program ke baare me janna hai.') }}" 
+                    target="_blank" 
+                    class="px-6 py-3.5 rounded-xl text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg transition-all hover:brightness-105"
+                    style="background-color: #25D366 !important;"
+                >
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Chat on WhatsApp</span>
+                </a>
+            </div>
+
         </div>
     </div>
 </section>
@@ -1258,16 +1451,24 @@
                             ✓
                         </div>
                         <h3 class="text-2xl font-bold text-navy mb-2 font-serif">Inquiry Submitted!</h3>
-                        <p class="text-sm text-gray-600 leading-relaxed mb-6">{{ session('package_inquiry_success') }}</p>
-                        <button @click="showInquiryModal = false" 
-                                type="button" 
-                                class="bg-navy text-white hover:bg-navy/95 font-bold px-8 py-3 rounded-xl transition-colors">
-                            Close
-                        </button>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">{{ session('package_inquiry_success') }}</p>
+                        @if(session('whatsapp_url'))
+                            <a href="{{ session('whatsapp_url') }}" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow transition-all mb-4">
+                                <i class="fab fa-whatsapp text-sm"></i>
+                                <span>Continue on WhatsApp</span>
+                            </a>
+                        @endif
+                        <div>
+                            <button @click="showInquiryModal = false" 
+                                    type="button" 
+                                    class="bg-navy text-white hover:bg-navy/95 font-bold px-8 py-3 rounded-xl transition-colors">
+                                Close
+                            </button>
+                        </div>
                     </div>
                 @else
                     <!-- Form View -->
-                    <form action="{{ route('package-inquiries.store') }}" method="POST" class="space-y-4">
+                    <form action="{{ route('package-inquiries.store') }}" method="POST" class="space-y-4" onsubmit="const btn = this.querySelector('button[type=submit]'); if(btn){ btn.innerHTML='<i class=\'fas fa-spinner fa-spin mr-1\'></i> Connecting to WhatsApp...'; btn.style.opacity='0.85'; }">
                         @csrf
                         <input type="hidden" name="package_slug" :value="selectedPkgSlug">
 

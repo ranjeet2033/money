@@ -243,16 +243,24 @@
                             ✓
                         </div>
                         <h3 class="text-2xl font-bold text-navy mb-2 font-serif">Inquiry Submitted!</h3>
-                        <p class="text-sm text-gray-600 leading-relaxed mb-6">{{ session('package_inquiry_success') }}</p>
-                        <button @click="showInquiryModal = false" 
-                                type="button" 
-                                class="bg-navy text-white hover:bg-navy/95 font-bold px-8 py-3 rounded-xl transition-colors">
-                            Close
-                        </button>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">{{ session('package_inquiry_success') }}</p>
+                        @if(session('whatsapp_url'))
+                            <a href="{{ session('whatsapp_url') }}" target="_blank" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold py-2.5 px-5 rounded-xl shadow transition-all mb-4">
+                                <i class="fab fa-whatsapp text-sm"></i>
+                                <span>Continue on WhatsApp</span>
+                            </a>
+                        @endif
+                        <div>
+                            <button @click="showInquiryModal = false" 
+                                    type="button" 
+                                    class="bg-navy text-white hover:bg-navy/95 font-bold px-8 py-3 rounded-xl transition-colors">
+                                Close
+                            </button>
+                        </div>
                     </div>
                 @else
                     <!-- Form View -->
-                    <form action="{{ route('package-inquiries.store') }}" method="POST" class="space-y-4">
+                    <form action="{{ route('package-inquiries.store') }}" method="POST" class="space-y-4" onsubmit="const btn = this.querySelector('button[type=submit]'); if(btn){ btn.innerHTML='<i class=\'fas fa-spinner fa-spin mr-1\'></i> Connecting to WhatsApp...'; btn.style.opacity='0.85'; }">
                         @csrf
                         <input type="hidden" name="package_slug" :value="selectedPkgSlug">
 

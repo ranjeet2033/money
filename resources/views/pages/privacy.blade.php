@@ -77,7 +77,7 @@
             <div class="bg-[#F8F7F3] p-6 rounded-xl border border-[#E2E0D8] text-sm md:text-base text-[#1A1A2E] space-y-1">
                 <p class="font-bold">Foundida Customer Support</p>
                 <p>Email: hello@foundida.com</p>
-                <p>Phone: +91 87505 30252</p>
+                <p>Phone: +91 72176 45059</p>
                 <p>Address: 123 Tech Park, Sector 62, Noida, Uttar Pradesh 201309, India</p>
             </div>
 

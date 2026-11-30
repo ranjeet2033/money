@@ -78,7 +78,7 @@
             <div class="bg-[#F8F7F3] p-6 rounded-xl border border-[#E2E0D8] text-sm md:text-base text-[#1A1A2E] space-y-1">
                 <p class="font-bold">Foundida Compliance Desk</p>
                 <p>Email: legal@foundida.com</p>
-                <p>Phone: +91 87505 30252</p>
+                <p>Phone: +91 72176 45059</p>
             </div>
 
         </div>

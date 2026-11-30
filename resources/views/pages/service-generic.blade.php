@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('title', $service['name_en'] . ' Services Online in India | ' . $category['name'] . ' - Foundida')
-@section('meta_description', 'Expert ' . $service['name_en'] . ' services in India. Complete ' . strtolower($category['name']) . ' solutions online. Get transparent pricing starting at ' . $service['price'] . ' with Foundida.')
+@section('meta_description', 'Expert ' . $service['name_en'] . ' services in India. Complete ' . strtolower($category['name']) . ' solutions online. Get custom quotation and dedicated expert support with Foundida.')
 @section('meta_keywords', $service['name_en'] . ', ' . ($service['name_hi'] ?? $service['name_en']) . ', ' . $category['name'] . ', ' . $service['name_en'] . ' in India, Online ' . $service['name_en'])
 
 @php
@@ -58,14 +58,14 @@
                 {!! $content['description'] !!}
             </div>
             
-            <div class="flex flex-wrap items-center gap-4 mb-4">
-                <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3">
-                    <div class="text-gray-400 text-[10px] uppercase font-bold tracking-wider mb-1">Package Starts at</div>
-                    <div class="text-[#f5a623] text-[24px] font-extrabold leading-none">{{ $service['price'] }}</div>
+            <div class="flex flex-wrap items-center gap-3 mb-6">
+                <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-2.5">
+                    <div class="text-gray-300 text-[10px] uppercase font-bold tracking-wider mb-0.5">Pricing</div>
+                    <div class="text-[#f5a623] text-[18px] font-extrabold leading-none">Custom Quote on Enquiry</div>
                 </div>
-                <div class="bg-white/10 border border-white/20 rounded-xl px-5 py-3">
-                    <div class="text-gray-400 text-[10px] uppercase font-bold tracking-wider mb-1">Timeframe</div>
-                    <div class="text-white text-[24px] font-extrabold leading-none">{{ $service['time'] ?? '5-7 Days' }}</div>
+                <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-2.5">
+                    <div class="text-gray-300 text-[10px] uppercase font-bold tracking-wider mb-0.5">Execution & Support</div>
+                    <div class="text-emerald-400 text-[18px] font-extrabold leading-none">Dedicated Specialist</div>
                 </div>
             </div>
         </div>
@@ -82,9 +82,15 @@
                     </div>
                     <h4 class="text-emerald-950 font-bold text-base mb-1 font-serif">Request Received!</h4>
                     <p class="text-emerald-800 text-xs leading-relaxed mb-4">{{ session('callback_success') }}</p>
+                    @if(session('whatsapp_url'))
+                        <a href="{{ session('whatsapp_url') }}" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-[13px] font-extrabold py-3 rounded-xl shadow transition-all mb-2">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span>Continue on WhatsApp</span>
+                        </a>
+                    @endif
                 </div>
             @else
-                <form action="{{ route('callback.store') }}" method="POST" class="space-y-4">
+                <form action="{{ route('callback.store') }}" method="POST" class="space-y-4" onsubmit="const btn = this.querySelector('button[type=submit]'); if(btn){ btn.innerHTML='<i class=\'fas fa-spinner fa-spin mr-1\'></i> Connecting to WhatsApp...'; btn.style.opacity='0.85'; }">
                     @csrf
                     <input type="hidden" name="service" value="{{ $service['slug'] }}">
                     <div>
@@ -101,6 +107,10 @@
                     <button type="submit" class="w-full bg-[#f5a623] text-[#0d1b3e] text-[14px] md:text-[15px] font-extrabold py-3.5 rounded-xl hover:bg-[#e0951b] transition-all shadow-md mt-2">
                         Get Instant Call Back 📞
                     </button>
+                    <a href="https://wa.me/917217645059?text={{ rawurlencode('Namaste Vivek Sir! Mujhe [' . $service['name_en'] . '] service ke baare me quotation aur details chahiye.') }}" target="_blank" class="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20ba59] text-white text-[13px] sm:text-[14px] font-extrabold py-3 rounded-xl transition-all shadow-md">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Enquire on WhatsApp</span>
+                    </a>
                 </form>
             @endif
             <div class="text-center text-[10px] text-gray-400 mt-4 flex items-center justify-center gap-1.5">

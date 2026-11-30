@@ -51,7 +51,33 @@ class LiveSessionBookingController extends Controller
             }
         });
 
-        return redirect()->back()->with('booking_success', 'आपके लाइव सेशन की बुकिंग का अनुरोध प्राप्त हुआ है! / Your live session booking request has been received!');
+        // WhatsApp direct routing
+        $waNumber = '917217645059';
+        $waText = "Namaste Foundida Team,\n"
+            . "I would like to book a 1-on-1 Live Session.\n\n"
+            . "📅 *Live Session Booking:*\n"
+            . "👤 *Name:* " . $validated['name'] . "\n"
+            . "📱 *Phone:* +91 " . $validated['phone'] . "\n"
+            . "🗓️ *Date:* " . $validated['preferred_date'] . "\n"
+            . "⏰ *Time Slot:* " . $validated['preferred_time'] . "\n";
+        if (!empty($validated['email'])) {
+            $waText .= "✉️ *Email:* " . $validated['email'] . "\n";
+        }
+        $waText .= "\nPlease confirm my appointment slot.";
+
+        $waUrl = "https://wa.me/{$waNumber}?text=" . rawurlencode($waText);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'आपके लाइव सेशन की बुकिंग का अनुरोध प्राप्त हुआ है!',
+                'whatsapp_url' => $waUrl,
+            ]);
+        }
+
+        return redirect()->away($waUrl)
+            ->with('booking_success', 'आपके लाइव सेशन की बुकिंग का अनुरोध प्राप्त हुआ है! / Your live session booking request has been received!')
+            ->with('whatsapp_url', $waUrl);
     }
 
     /**

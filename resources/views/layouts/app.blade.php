@@ -1,6 +1,6 @@
 @php
     $siteName = \App\Models\Setting::get('site_name', 'Foundida');
-    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 87505 30252');
+    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 72176 45059');
     $cleanPhone = preg_replace('/[^0-9+]/', '', $contactPhone);
     $whatsappPhone = preg_replace('/[^0-9]/', '', $contactPhone); // For wa.me link
     $contactEmail = \App\Models\Setting::get('contact_email', 'hello@foundida.com');
@@ -298,11 +298,12 @@
                     </span>
                     <div class="absolute top-[68px] bg-white border border-[#E2E0D8] shadow-xl rounded-b-[8px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-[200] grid grid-cols-3" style="width: 820px; left: 0; padding: 28px; gap: 12px 32px;">
                         @php 
-                            $navLegalCats = \Illuminate\Support\Facades\Cache::remember('nav_legal_cats', 3600, function() {
-                                return \App\Models\ServiceCategory::with('services')->where('slug', '!=', 'tech-services')->get();
+                            $legalSlugs = ['business-registration', 'gst-services', 'trademark-ip', 'licenses-registrations', 'tax-compliance', 'legal-documents-diy', 'vakil-lawyer-services', 'hr-payroll'];
+                            $navLegalCats = \Illuminate\Support\Facades\Cache::remember('nav_legal_cats_v2', 3600, function() use ($legalSlugs) {
+                                return \App\Models\ServiceCategory::with('services')->whereIn('slug', $legalSlugs)->get();
                             });
-                            $navTechCat = \Illuminate\Support\Facades\Cache::remember('nav_tech_cat', 3600, function() {
-                                return \App\Models\ServiceCategory::with('services')->where('slug', 'tech-services')->first();
+                            $navTechCats = \Illuminate\Support\Facades\Cache::remember('nav_tech_cats_v2', 3600, function() use ($legalSlugs) {
+                                return \App\Models\ServiceCategory::with('services')->whereNotIn('slug', $legalSlugs)->get();
                             });
                         @endphp
                         @if($navLegalCats->take(7)->count() > 0)
@@ -331,23 +332,31 @@
                     <span class="text-[12px] xl:text-[13px] text-[#1A1A2E] font-medium group-hover:text-[#f57c00] transition-colors flex items-center whitespace-nowrap">
                         Tech Services <span class="ml-1 text-[10px]">▼</span>
                     </span>
-                    <div class="absolute top-[68px] left-0 min-w-[250px] bg-white border border-[#E2E0D8] shadow-xl rounded-b-[8px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-[200] py-[6px]">
-                        @if($navTechCat)
-                            @foreach($navTechCat->services as $svc)
-                            <a href="{{ route('service.generic', ['category_slug' => $navTechCat->slug, 'service_slug' => $svc->slug]) }}" class="block px-[14px] py-[6px] hover:bg-[#F8F7F3] border-b border-[#E2E0D8] last:border-0 group/link">
-                                <div class="text-[13px] text-[#1A1A2E] group-hover/link:text-[#f57c00] font-medium transition-colors">{{ $svc->name_en }}</div>
-                                <div class="flex items-center justify-between mt-[4px]">
-                                    <span class="text-[10px] text-[#5C6370]">{{ $svc->name_hi }}</span>
-                                    <span class="text-[10px] text-[#2D7A4F] font-bold">{{ $svc->price }}</span>
+                    <div class="absolute top-[68px] bg-white border border-[#E2E0D8] shadow-xl rounded-b-[8px] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-[200] grid grid-cols-3" style="width: 820px; left: -100px; padding: 28px; gap: 12px 32px;">
+                        @if($navTechCats->count() > 0)
+                            @foreach($navTechCats->take(6) as $cat)
+                                <div>
+                                    <div class="text-[#D4A843] text-[11px] font-bold uppercase tracking-[0.1em] mb-[4px] border-b border-[#E2E0D8] pb-[2px]">{{ $cat->name }}</div>
+                                    <div class="flex flex-col space-y-[4px]">
+                                        @foreach($cat->services->take(4) as $svc)
+                                            <a href="{{ route('service.generic', ['category_slug' => $cat->slug, 'service_slug' => $svc->slug]) }}" class="block py-0.5 hover:text-[#f57c00] transition-all group/link">
+                                                <div class="text-[12px] text-[#1A1A2E] group-hover/link:text-[#f57c00] font-medium leading-tight">{{ $svc->name_en }}</div>
+                                                <div class="text-[10px] text-[#D4A843] font-bold">Enquire Now &rarr;</div>
+                                            </a>
+                                        @endforeach
+                                        <a href="/services/{{ $cat->slug }}" class="text-[11px] text-[#5C6370] hover:text-[#1a237e] mt-1 font-semibold">View all &rarr;</a>
+                                    </div>
                                 </div>
-                            </a>
                             @endforeach
                         @endif
                     </div>
                 </div>
 
                 <a href="/packages" class="text-[12px] xl:text-[13px] text-[#1A1A2E] font-medium hover:text-[#f57c00] transition-colors flex items-center h-[68px]">Packages</a>
-                <a href="/funding" class="text-[12px] xl:text-[13px] text-[#1A1A2E] font-bold hover:text-[#f57c00] transition-colors flex items-center h-[68px]">
+                <a href="/partner" class="text-[12px] xl:text-[13px] text-emerald-700 font-extrabold hover:text-emerald-500 transition-colors flex items-center h-[68px] whitespace-nowrap">
+                    <i class="fas fa-handshake mr-1.5 text-emerald-600"></i> Partner <span class="bg-emerald-600 text-white text-[8px] font-extrabold px-1.5 py-0.5 ml-1 rounded-full shadow-sm animate-pulse">20-30%</span>
+                </a>
+                <a href="/funding-opportunities" class="text-[12px] xl:text-[13px] text-[#1A1A2E] font-bold hover:text-[#f57c00] transition-colors flex items-center h-[68px]">
                     Funding <span class="bg-red-500 text-white text-[8px] font-bold px-1 ml-1 rounded animate-pulse">NEW</span>
                 </a>
                 <a href="/blog" class="text-[12px] xl:text-[13px] text-[#1A1A2E] font-medium hover:text-[#f57c00] transition-colors flex items-center h-[68px]">Blog</a>
@@ -455,19 +464,24 @@
                             <span>Tech Services</span>
                             <svg class="w-3 h-3 transition-transform duration-200" :class="mobileTechOpen ? 'rotate-180' : ''" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
                         </button>
-                        <div x-show="mobileTechOpen" class="mobile-submenu pl-3 mt-1.5 space-y-1.5 border-l border-[#E2E0D8]" style="display: none;">
-                            @if($navTechCat)
-                                @foreach($navTechCat->services as $svc)
-                                    <a href="{{ route('service.generic', ['category_slug' => $navTechCat->slug, 'service_slug' => $svc->slug]) }}" @click="mobileMenuOpen = false" class="block py-0.5 text-[13px] text-[#5C6370] hover:text-[#f57c00]">
-                                        <div class="font-medium text-[#1A1A2E]">{{ $svc->name_en }}</div>
-                                        <div class="text-[11px] text-[#5C6370]">{{ $svc->name_hi }} • <span class="text-[#2D7A4F] font-bold">{{ $svc->price }}</span></div>
-                                    </a>
+                        <div x-show="mobileTechOpen" class="mobile-submenu pl-3 mt-1.5 space-y-2 border-l border-[#E2E0D8]" style="display: none;">
+                            @if(isset($navTechCats) && $navTechCats->count() > 0)
+                                @foreach($navTechCats->take(8) as $cat)
+                                    <div class="py-0.5">
+                                        <a href="/services/{{ $cat->slug }}" @click="mobileMenuOpen = false" class="block font-semibold text-[#1A1A2E] text-[13px] hover:text-[#f57c00]">
+                                            {{ $cat->name }} &rarr;
+                                        </a>
+                                    </div>
                                 @endforeach
                             @endif
                         </div>
                     </div>
 
                     <a href="/packages" class="text-[14px] text-[#1A1A2E] font-medium hover:text-[#f57c00]">Packages</a>
+                    <a href="/partner" class="text-[14px] text-emerald-700 font-bold hover:text-emerald-500 flex items-center justify-between">
+                        <span class="flex items-center gap-1.5"><i class="fas fa-handshake text-emerald-600"></i> Partner Program</span>
+                        <span class="bg-emerald-600 text-white text-[9px] font-extrabold px-2 py-0.5 rounded-full">20-30% Commission</span>
+                    </a>
                     <a href="{{ route('funding.index') }}" class="text-[14px] text-[#1A1A2E] font-medium hover:text-[#f57c00] flex items-center gap-1.5">
                         Funding <span class="bg-red-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full animate-pulse">NEW</span>
                     </a>
@@ -595,6 +609,12 @@
                         <a href="/services/tech-services/domain-hosting-setup" class="text-[#E2E0D8] text-[13px] hover:text-[#f57c00] transition-colors">Domain & Hosting</a>
                         <a href="/services/tech-services/logo-brand-identity" class="text-[#E2E0D8] text-[13px] hover:text-[#f57c00] transition-colors">Logo & Branding</a>
                         <a href="/services/tech-services/e-commerce-store" class="text-[#E2E0D8] text-[13px] hover:text-[#f57c00] transition-colors">E-commerce Store</a>
+                        <a href="/partner" class="text-emerald-400 font-bold text-[13px] hover:text-emerald-300 transition-colors flex items-center gap-1.5 mt-1">
+                            <i class="fas fa-handshake"></i> Partner Program (Earn 20-30%)
+                        </a>
+                        <a href="/funding-opportunities" class="text-[#f5a623] font-bold text-[13px] hover:text-amber-300 transition-colors flex items-center gap-1.5">
+                            <i class="fas fa-seedling"></i> Funding Opportunities
+                        </a>
                     </div>
                 </div>
 

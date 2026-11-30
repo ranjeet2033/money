@@ -57,9 +57,40 @@ class CallbackRequestController extends Controller
             }
         });
 
-        return redirect()->back()
+        // Generate WhatsApp message for instant delivery to 7217645059
+        $waNumber = '917217645059';
+        $serviceName = ucwords(str_replace(['-', '_'], ' ', $validated['service']));
+        $cityName = $request->input('city');
+        $msgText = $request->input('message');
+
+        $waText = "Namaste Foundida Team,\n"
+            . "I would like to enquire about your services.\n\n"
+            . "📌 *Lead Details:*\n"
+            . "👤 *Name:* " . $validated['name'] . "\n"
+            . "📱 *Phone:* +91 " . $validated['phone'] . "\n"
+            . "💼 *Service:* " . $serviceName . "\n";
+        if ($cityName) {
+            $waText .= "📍 *City/State:* " . $cityName . "\n";
+        }
+        if ($msgText) {
+            $waText .= "💬 *Message:* " . $msgText . "\n";
+        }
+        $waText .= "\nPlease share pricing, timeline, and details.";
+
+        $waUrl = "https://wa.me/{$waNumber}?text=" . rawurlencode($waText);
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'success' => true,
+                'message' => 'Your request has been received. Redirecting to WhatsApp...',
+                'whatsapp_url' => $waUrl,
+            ]);
+        }
+
+        return redirect()->away($waUrl)
             ->withInput()
-            ->with('callback_success', 'Thank you! Your request has been received. Our experts will contact you within 2 hours.');
+            ->with('callback_success', 'Thank you! Your request has been received. Our experts will contact you shortly.')
+            ->with('whatsapp_url', $waUrl);
     }
 
     /**

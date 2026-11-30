@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 87505 30252');
+    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 72176 45059');
     $cleanPhone = preg_replace('/[^0-9+]/', '', $contactPhone);
 @endphp
 
@@ -42,7 +42,7 @@
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4A843]"></span>
             </span>
             <span class="text-[10px] font-bold text-[#D4A843] uppercase tracking-widest flex items-center gap-1">
-                80+ LEGAL, TAX & TECH SERVICES ✦
+                250+ LEGAL, TAX & TECH SERVICES ✦
             </span>
         </div>
 
@@ -50,7 +50,7 @@
             Every Service Your Business Needs — <span class="text-[#D4A843]">All In One Place</span>
         </h1>
         <p class="text-[14px] md:text-[16px] text-gray-300 font-medium leading-relaxed max-w-[640px] mb-8">
-            Company Registration, GST, Trademark, Tax Filings & Custom Web/App Development — Transparent Pricing & Expert Execution.
+            Company Registration, GST, Trademark, Tax Filings & Custom Web/App Development — Dedicated Experts & Fast Delivery.
         </p>
     </div>
 </x-inner-hero>
@@ -84,9 +84,9 @@
 
             <!-- Stats Badge -->
             <div class="flex items-center gap-3 text-xs font-bold text-[#0B1F3A] whitespace-nowrap bg-[#FAF6ED] px-4 py-2.5 rounded-xl border border-[#E2E0D8]">
-                <span>⚡ 80+ Approved Services</span>
+                <span>⚡ 250+ Approved Services</span>
                 <span class="text-gray-300">|</span>
-                <span class="text-[#D4A843]">100% Guaranteed</span>
+                <span class="text-[#D4A843]">100% Quality Guaranteed</span>
             </div>
         </div>
 
@@ -137,12 +137,7 @@
                                 @if($service->badge_en)
                                     <span class="text-[9px] font-extrabold text-white bg-red-500 px-1.5 py-0.5 rounded-md uppercase tracking-wider">{{ $service->badge_en }}</span>
                                 @endif
-                                @if($service->old_price)
-                                    <span class="text-[10px] text-gray-400 line-through">{{ $service->old_price }}</span>
-                                @endif
-                                @if($service->price)
-                                    <span class="text-[11px] font-extrabold text-[#0B1F3A] bg-[#FAF6ED] border border-[#E2E0D8] px-2 py-0.5 rounded-md">{{ $service->price }}</span>
-                                @endif
+                                <span class="text-[10px] font-extrabold text-[#D4A843] bg-[#FAF6ED] border border-[#E2E0D8] px-2 py-0.5 rounded-md">Enquire</span>
                                 <svg class="w-3.5 h-3.5 text-gray-400 group-hover/item:text-[#0B1F3A] group-hover/item:translate-x-0.5 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
                             </div>
                         </a>

@@ -21,7 +21,7 @@ class AppServiceProvider extends ServiceProvider
     {
         \Illuminate\Support\Facades\View::composer('*', function ($view) {
             try {
-                $contactPhone = \App\Models\Setting::get('contact_phone', '+91 87505 30252');
+                $contactPhone = \App\Models\Setting::get('contact_phone', '+91 72176 45059');
                 $cleanPhone = preg_replace('/[^0-9+]/', '', $contactPhone);
                 $whatsappPhone = preg_replace('/[^0-9]/', '', $contactPhone);
                 $contactEmail = \App\Models\Setting::get('contact_email', 'hello@foundida.com');
@@ -34,9 +34,9 @@ class AppServiceProvider extends ServiceProvider
                 ]);
             } catch (\Throwable $e) {
                 $view->with([
-                    'contactPhone' => '+91 87505 30252',
-                    'cleanPhone' => '+918750530252',
-                    'whatsappPhone' => '918750530252',
+                    'contactPhone' => '+91 72176 45059',
+                    'cleanPhone' => '+917217645059',
+                    'whatsappPhone' => '917217645059',
                     'contactEmail' => 'hello@foundida.com',
                 ]);
             }

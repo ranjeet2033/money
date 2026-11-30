@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 87505 30252');
+    $contactPhone = \App\Models\Setting::get('contact_phone', '+91 72176 45059');
     $whatsappPhone = preg_replace('/[^0-9]/', '', $contactPhone);
 @endphp
 

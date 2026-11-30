@@ -122,20 +122,15 @@
                 </div>
                 @endif
 
-                <!-- Pricing Section -->
+                <!-- Action / Quotation Section -->
                 <div class="mt-auto pt-6 border-t border-gray-100 flex items-center justify-between">
                     <div class="flex flex-col">
-                        <span class="text-[9px] uppercase tracking-wider text-gray-400 font-bold">Registration Fee</span>
-                        <div class="flex items-center gap-1.5 mt-0.5">
-                            @if($service->old_price)
-                                <span class="text-[12px] text-gray-400 line-through font-medium">{{ $service->old_price }}</span>
-                            @endif
-                            <span class="text-[20px] font-extrabold text-[#0B1F3A]">{{ $service->price ?: '₹999' }}</span>
-                        </div>
+                        <span class="text-[9px] uppercase tracking-wider text-gray-400 font-bold">Quotation</span>
+                        <span class="text-[14px] font-extrabold text-[#D4A843]">Quote on Enquiry</span>
                     </div>
 
                     <span class="border border-[#D4A843] text-[#0B1F3A] group-hover:bg-[#D4A843] group-hover:text-white px-5 py-2.5 rounded-xl text-xs font-bold transition-all duration-300">
-                        Know More
+                        Enquire Now →
                     </span>
                 </div>
             </div>

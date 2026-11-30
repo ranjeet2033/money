@@ -27,47 +27,50 @@
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Foundida — Your Complete Business Setup in India')</title>
-    <meta name="description" content="@yield('meta_description', 'India\'s trusted Legal & Tech platform for Startups. Company registration, GST, Trademarks, and Custom Tech Solutions. Zero to launch in one place.')">
-    <meta name="keywords" content="@yield('meta_keywords', 'Company Registration, GST Registration, Trademark Registration, Startup Services, Legal Services India, Business Setup, Foundida')">
-    <link rel="canonical" href="{{ url()->current() }}">
-    <link rel="manifest" href="/site.webmanifest">
+    @php
+        $seoTitle = trim(html_entity_decode(strip_tags($__env->yieldContent('title', 'Foundida — Business Setup in India')), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        $seoDescription = \App\Support\Seo::description($__env->yieldContent('meta_description', 'Foundida helps Indian businesses with company registration, GST filing, trademarks and website development.'));
+        $canonicalUrl = \App\Support\Seo::url(rtrim(request()->getPathInfo(), '/'));
+        $canonicalUrl .= $__env->yieldContent('canonical_query');
+        $socialImage = trim($__env->yieldContent('og_image')) ?: \App\Support\Seo::url('/linkedin_banner.png');
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    @if($seoDescription !== '')
+        <meta name="description" content="{{ $seoDescription }}">
+    @endif
+    @hasSection('robots')
+        <meta name="robots" content="@yield('robots')">
+    @endif
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+    <link rel="manifest" href="{{ asset('site.webmanifest') }}">
 
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="@yield('og_type', 'website')">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'Foundida — Your Complete Business Setup in India')">
-    <meta property="og:description" content="@yield('meta_description', 'India\'s trusted Legal & Tech platform for Startups. Company registration, GST, Trademarks, and Custom Tech Solutions. Zero to launch in one place.')">
-    <meta property="og:image" content="@yield('og_image', asset('logo.png'))">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:image" content="{{ $socialImage }}">
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="{{ url()->current() }}">
-    <meta name="twitter:title" content="@yield('title', 'Foundida — Your Complete Business Setup in India')">
-    <meta name="twitter:description" content="@yield('meta_description', 'India\'s trusted Legal & Tech platform for Startups. Company registration, GST, Trademarks, and Custom Tech Solutions. Zero to launch in one place.')">
-    <meta name="twitter:image" content="@yield('og_image', asset('logo.png'))">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $socialImage }}">
 
-    <!-- JSON-LD Schema (Global + Page Specific) -->
-    <script type="application/ld+json">
-    {
-      "@@context": "https://schema.org",
-      "@@type": "Organization",
-      "name": "{{ $siteName }}",
-      "url": "{{ url('/') }}",
-      "logo": "{{ asset('logo.png') }}",
-      "contactPoint": {
-        "@@type": "ContactPoint",
-        "telephone": "{{ $cleanPhone }}",
-        "contactType": "customer service",
-        "areaServed": "IN",
-        "availableLanguage": ["English"]
-      },
-      "sameAs": [
-        "{{ $facebookUrl }}",
-        "{{ $linkedinUrl }}"
-      ]
-    }
-    </script>
+    @if(request()->is('/'))
+        <script type="application/ld+json">{!! \App\Support\Seo::jsonLd([
+            '@type' => 'WebSite',
+            'name' => $siteName,
+            'url' => \App\Support\Seo::url(),
+            'publisher' => [
+                '@type' => 'Organization',
+                '@id' => \App\Support\Seo::url() . '#organization',
+                'name' => $siteName,
+                'url' => \App\Support\Seo::url(),
+                'logo' => \App\Support\Seo::url('/logo.png'),
+                'sameAs' => array_values(array_filter([$facebookUrl, $linkedinUrl])),
+            ],
+        ]) !!}</script>
+    @endif
     @stack('schema')
     <!-- Favicon -->
     <link rel="icon" type="image/png" sizes="144x144" href="{{ asset('favicon-144x144.png') }}">

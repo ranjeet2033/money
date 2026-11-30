@@ -1,7 +1,18 @@
 @extends('layouts.app')
-@section('title', $service['name_en'] . ' Services Online in India | ' . $category['name'] . ' - Foundida')
-@section('meta_description', 'Expert ' . $service['name_en'] . ' services in India. Complete ' . strtolower($category['name']) . ' solutions online. Get custom quotation and dedicated expert support with Foundida.')
+@section('title', $service->name_en . ' Online in India | Foundida')
+@section('meta_description', $service->name_en . ' with Foundida. See pricing, estimated timelines and what is included, or request a callback for help with this service.')
 @section('meta_keywords', $service['name_en'] . ', ' . ($service['name_hi'] ?? $service['name_en']) . ', ' . $category['name'] . ', ' . $service['name_en'] . ' in India, Online ' . $service['name_en'])
+
+@push('schema')
+<script type="application/ld+json">{!! \App\Support\Seo::jsonLd([
+    '@type' => 'BreadcrumbList',
+    'itemListElement' => [
+        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Services', 'item' => \App\Support\Seo::url('/services')],
+        ['@type' => 'ListItem', 'position' => 2, 'name' => $category->name, 'item' => \App\Support\Seo::url('/services/' . rawurlencode($category->slug))],
+        ['@type' => 'ListItem', 'position' => 3, 'name' => $service->name_en],
+    ],
+]) !!}</script>
+@endpush
 
 @php
     $content = \App\Services\ContentGenerator::generateContent($category['name'], $service['name_en']);

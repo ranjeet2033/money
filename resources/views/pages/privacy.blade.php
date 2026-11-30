@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Privacy Policy - Foundida')
+@section('meta_description', 'Read Foundida’s privacy policy for details on how it collects, uses and protects your information.')
 
 @section('content')
 <!-- Header Banner -->

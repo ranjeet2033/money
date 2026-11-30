@@ -4,22 +4,9 @@
 @section('meta_description', ($program->seo_description ?: $program->short_description))
 @section('meta_keywords', ($program->meta_keywords ?: $program->name . ', ' . $program->funding_type . ', ' . $program->organization_name))
 
-@push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "FinancialProduct",
-  "name": "{{ $program->name }}",
-  "provider": {
-    "@@type": "Organization",
-    "name": "{{ $program->organization_name }}"
-  },
-  "amount": "{{ $program->funding_amount }}",
-  "description": "{{ $program->short_description }}",
-  "url": "{{ route('funding.show', $program->slug) }}"
-}
-</script>
-@endpush
+@if($program->status === 'inactive')
+    @section('robots', 'noindex')
+@endif
 
 @section('content')
 @php

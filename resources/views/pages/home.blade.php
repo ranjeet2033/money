@@ -4,38 +4,10 @@
 @endphp
 @extends('layouts.app')
 @section('title', 'Company Registration & Legal Services in India | Foundida')
-@section('meta_description', 'Foundida offers top-rated Company Registration, GST filing, Trademark registration, and Custom Tech Solutions in India. From idea to launch, get your complete business setup online.')
+@section('meta_description', 'Set up your business in India with Foundida. Get help with company registration, GST filing, trademark registration and website development.')
 @section('meta_keywords', 'Company Registration in India, GST Registration, Trademark Filing, Startup Services, Legal Setup, Tech Solutions, Foundida')
 
-@push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "LegalService",
-  "name": "Foundida",
-  "url": "{{ url('/') }}",
-  "logo": "{{ asset('logo.png') }}",
-  "description": "India's trusted Legal & Tech platform for Startups. Company registration, GST, Trademarks, and Custom Tech Solutions.",
-  "address": {
-    "@@type": "PostalAddress",
-    "streetAddress": "123 Tech Park, Sector 62",
-    "addressLocality": "Noida",
-    "addressRegion": "UP",
-    "postalCode": "201309",
-    "addressCountry": "IN"
-  },
-  "contactPoint": {
-    "@@type": "ContactPoint",
-    "telephone": "{{ \App\Models\Setting::get('contact_phone', '+91 72176 45059') }}",
-    "contactType": "customer service"
-  },
-  "sameAs": [
-    "https://www.facebook.com/foundida",
-    "https://www.linkedin.com/company/foundida"
-  ]
-}
-</script>
-@endpush
+
 
 @section('content')
 
@@ -166,8 +138,8 @@
                 
                 <!-- Headline -->
                 <h1 class="hero-heading font-extrabold mb-3 tracking-tight font-serif text-white">
-                    <span class="block mb-1">Legal, Compliance &amp;</span>
-                    <span class="block text-[#f5a623]">Full-Stack Tech Platform.</span>
+                    <span class="block mb-1">Company Registration &amp;</span>
+                    <span class="block text-[#f5a623]">Legal Services in India</span>
                 </h1>
                 
                 <!-- Subheadline & Main Service Tags -->

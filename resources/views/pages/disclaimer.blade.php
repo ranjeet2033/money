@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Disclaimer - Foundida')
+@section('meta_description', 'Read Foundida’s website disclaimer covering informational content and the scope of its services.')
 
 @section('content')
 <!-- Header Banner -->

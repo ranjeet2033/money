@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', '₹99 Live Business Setup Session | Foundida')
+@section('meta_description', 'Book a Foundida live business setup session to learn about company registration, compliance and the steps to launch a business in India.')
 
 @section('content')
 <div x-data="{ showBookingModal: {{ (session('booking_success') || $errors->any()) ? 'true' : 'false' }} }">

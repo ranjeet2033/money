@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', $category->name . ' Services - Foundida')
+@section('meta_description', 'Explore ' . $category->name . ' services from Foundida. Compare available options, see estimated timelines and pricing, and request a callback.')
 
 @push('schema')
 @if(isset($category->page_content['faqs']))

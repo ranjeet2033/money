@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Funding & Mentorship | Foundida')
+@section('meta_description', 'Explore Foundida’s startup funding and mentorship plans for founders preparing their businesses and pitch materials for investment.')
 
 @section('content')
 <div x-data="{ modalOpen: false, selectedPlan: 'monthly' }">

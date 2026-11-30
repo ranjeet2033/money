@@ -1,8 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'Startup Funding Opportunities 2026 | Grants, Investors, Incubators - Foundida')
+@section('title', 'Startup Funding Opportunities in India' . ($programs->currentPage() > 1 ? ' – Page ' . $programs->currentPage() : '') . ' | Foundida')
 @section('meta_description', 'Discover active startup funding opportunities, government grants, seed capital, VCs, and accelerators in India. Apply directly or hire Foundida to prepare your application.')
 @section('meta_keywords', 'Startup Funding, Government Grants India, VC Funding, Seed Funds, Accelerators, Startup India Seed Fund, Foundida')
+
+@if(request()->hasAny(['search', 'country', 'industry', 'startup_stage', 'funding_type', 'status', 'sort']))
+    @section('robots', 'noindex')
+@elseif($programs->currentPage() > 1)
+    @section('canonical_query', '?page=' . $programs->currentPage())
+@endif
 
 @section('content')
 @php

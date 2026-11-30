@@ -1,30 +1,19 @@
 @extends('layouts.app')
 @section('title', $post['title_en'] . ' | Foundida Blog')
-@section('meta_description', strip_tags(substr($post['conclusion'] ?? 'Read the latest legal insights on Foundida Blog.', 0, 160)))
-@section('meta_keywords', implode(', ', $post['tags']))
+@section('meta_description', $post->excerpt ?: $post->conclusion)
+@section('og_type', 'article')
 
 @push('schema')
-<script type="application/ld+json">
-{
-  "@@context": "https://schema.org",
-  "@@type": "Article",
-  "headline": "{{ strip_tags($post['title_en']) }}",
-  "image": "{{ asset('logo.png') }}",
-  "author": {
-    "@@type": "Person",
-    "name": "{{ $post['author'] }}"
-  },
-  "publisher": {
-    "@@type": "Organization",
-    "name": "Foundida",
-    "logo": {
-      "@@type": "ImageObject",
-      "url": "{{ asset('logo.png') }}"
-    }
-  },
-  "datePublished": "{{ date('Y-m-d', strtotime($post['date'])) }}"
-}
-</script>
+<script type="application/ld+json">{!! \App\Support\Seo::jsonLd([
+    '@type' => 'BlogPosting',
+    'headline' => $post->title_en,
+    'description' => \App\Support\Seo::description($post->excerpt ?: $post->conclusion),
+    'mainEntityOfPage' => \App\Support\Seo::url('/blog/' . rawurlencode($post->slug)),
+    'datePublished' => ($timestamp = strtotime($post->date ?? '')) !== false ? date('Y-m-d', $timestamp) : $post->created_at?->toAtomString(),
+    'dateModified' => $post->updated_at?->toAtomString(),
+    'author' => ['@type' => 'Person', 'name' => $post->author],
+    'publisher' => ['@id' => \App\Support\Seo::url() . '#organization'],
+]) !!}</script>
 @endpush
 
 @section('content')

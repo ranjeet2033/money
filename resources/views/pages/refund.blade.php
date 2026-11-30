@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Refund & Cancellation Policy - Foundida')
+@section('meta_description', 'Read Foundida’s refund and cancellation policy for service orders, including eligibility and how to request a refund.')
 
 @section('content')
 <!-- Header Banner -->

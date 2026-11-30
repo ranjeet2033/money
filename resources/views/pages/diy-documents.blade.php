@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'DIY Legal Documents - Foundida')
+@section('meta_description', 'Browse legal document templates for India, including rent agreements, partnership deeds, employment contracts, NDAs and legal notices.')
 
 @section('content')
 <style>

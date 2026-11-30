@@ -6,6 +6,7 @@
 @endphp
 
 @section('title', 'All Legal, Tax & Technology Services | Foundida')
+@section('meta_description', 'Browse Foundida services for Indian businesses, including company registration, GST filing, trademarks, tax compliance, payroll and website development.')
 
 @section('content')
 

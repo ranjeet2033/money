@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('title', 'Best Value Packages - Foundida')
+@section('meta_description', 'Compare Foundida packages for company registration, GST, trademarks, website development and other business setup needs.')
 
 @section('content')
 

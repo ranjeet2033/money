@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Terms & Conditions - Foundida')
+@section('meta_description', 'Read the terms and conditions for using the Foundida website and its services.')
 
 @section('content')
 <!-- Header Banner -->

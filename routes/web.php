@@ -461,49 +461,10 @@ Route::post('/package-inquiries', [\App\Http\Controllers\PackageInquiryControlle
 // =========================================
 // SITEMAP ROUTE
 // =========================================
-Route::get('/sitemap.xml', function () {
-    $baseUrl = url('/');
-    $xml = '<?xml version="1.0" encoding="UTF-8"?>';
-    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
-
-    // Static Pages
-    $pages = [
-        '/', '/about', '/contact', '/pricing', '/packages', '/partner', '/diy-documents', '/vakeel-search', '/funding-opportunities'
-    ];
-    foreach ($pages as $page) {
-        $xml .= '<url><loc>' . $baseUrl . $page . '</loc><changefreq>weekly</changefreq><priority>' . ($page === '/' ? '1.0' : '0.8') . '</priority></url>';
-    }
-
-    // Dynamic Services Categories
-    try {
-        $categories = \App\Models\ServiceCategory::all();
-        foreach ($categories as $cat) {
-            $xml .= '<url><loc>' . $baseUrl . '/services/' . $cat->slug . '</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>';
-        }
-        
-        $services = \App\Models\Service::with('category')->get();
-        foreach ($services as $svc) {
-            if ($svc->category) {
-                $xml .= '<url><loc>' . $baseUrl . '/services/' . $svc->category->slug . '/' . $svc->slug . '</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>';
-            }
-        }
-        
-        $posts = \App\Models\Post::all();
-        foreach ($posts as $post) {
-            $xml .= '<url><loc>' . $baseUrl . '/blog/' . $post->slug . '</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>';
-        }
-
-        // Dynamic Funding Opportunities
-        $programs = \App\Models\FundingProgram::all();
-        foreach ($programs as $prog) {
-            $xml .= '<url><loc>' . $baseUrl . '/funding-opportunities/' . $prog->slug . '</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>';
-        }
-    } catch (\Exception $e) {
-        // Fallback if DB fails during early setup
-    }
-
-    $xml .= '</urlset>';
-    return response($xml, 200)->header('Content-Type', 'text/xml');
+Route::get('/sitemap.xml', \App\Http\Controllers\SitemapController::class);
+Route::get('/robots.txt', function () {
+    return response("User-agent: *\nAllow: /\n\nSitemap: " . \App\Support\Seo::url('/sitemap.xml') . "\n")
+        ->header('Content-Type', 'text/plain; charset=UTF-8');
 });
 
 // =========================================

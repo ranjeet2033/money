@@ -46,13 +46,13 @@
 
 <x-inner-hero>
     <div class="max-w-4xl mx-auto text-left">
-        <div class="inline-flex items-center gap-2 bg-[#f5a623]/10 border border-[#f5a623]/30 rounded-full px-3 py-1.5 mb-5 w-fit select-none">
-            <span class="text-[10px] font-bold text-[#f5a623] uppercase tracking-widest flex items-center gap-1">
+        <div class="inline-flex items-center gap-2 bg-[#f5a623]/15 border border-[#f5a623]/35 rounded-full px-3 py-1 mb-2.5 sm:mb-4 w-fit select-none">
+            <span class="text-[9.5px] sm:text-[10px] font-extrabold text-[#f5a623] uppercase tracking-wider flex items-center gap-1">
                 {{ $post['category_label'] }}
             </span>
         </div>
-        <h1 class="font-serif text-[28px] md:text-[42px] font-bold text-white leading-tight mb-4">{{ $post['title_en'] }}</h1>
-        <div class="flex flex-wrap items-center gap-4 text-sm text-gray-400">
+        <h1 class="font-serif text-xl sm:text-2xl md:text-4xl font-extrabold text-white leading-tight mb-2.5 sm:mb-4">{{ $post['title_en'] }}</h1>
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-xs sm:text-sm text-gray-400">
             <div class="flex items-center gap-2">
                 <div class="w-8 h-8 rounded-full bg-[#f5a623]/20 flex items-center justify-center text-[#f5a623] font-bold text-xs">{{ $post['author_initial'] }}</div>
                 <span class="text-white font-semibold">{{ $post['author'] }}</span>

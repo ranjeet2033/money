@@ -159,11 +159,53 @@ class ContentGenerator
 
     private static function generateDescription($cat, $srv)
     {
-        return "Get professional, hassle-free <strong>{$srv}</strong> services tailored for your business. Our experts handle all the complex compliance and paperwork, ensuring a 100% secure and fast process. Whether you are a startup or an established enterprise, our {{ strtolower($cat) }} solutions are designed to save you time and money.";
+        $catLower = strtolower($cat);
+        $isTech = str_contains($catLower, 'tech') 
+            || str_contains($catLower, 'web') 
+            || str_contains($catLower, 'software') 
+            || str_contains($catLower, 'app') 
+            || str_contains($catLower, 'cloud') 
+            || str_contains($catLower, 'ai') 
+            || str_contains($catLower, 'developer');
+
+        if ($isTech) {
+            return "Get cutting-edge, high-performance <strong>{$srv}</strong> solutions built for modern businesses. From scalable cloud architecture to bespoke digital workflows and seamless integrations, our engineering specialists deliver secure, production-ready tech solutions designed to accelerate your growth.";
+        }
+
+        return "Get professional, hassle-free <strong>{$srv}</strong> services tailored for your business. Our experienced specialists handle the complete process with 100% transparency, accuracy, and dedicated guidance every step of the way.";
     }
 
     private static function generateBenefits($cat, $srv)
     {
+        $catLower = strtolower($cat);
+        $isTech = str_contains($catLower, 'tech') 
+            || str_contains($catLower, 'web') 
+            || str_contains($catLower, 'software') 
+            || str_contains($catLower, 'app') 
+            || str_contains($catLower, 'cloud') 
+            || str_contains($catLower, 'ai') 
+            || str_contains($catLower, 'developer');
+
+        if ($isTech) {
+            return [
+                [
+                    'icon' => '⚡',
+                    'title_en' => 'Rapid Deployment & Scalability',
+                    'desc_en' => "Engineered for high performance, modular architecture, and seamless cloud scalability."
+                ],
+                [
+                    'icon' => '🔒',
+                    'title_en' => 'Enterprise Security & Clean Code',
+                    'desc_en' => 'Hardened security standards, optimized databases, and production-tested code quality.'
+                ],
+                [
+                    'icon' => '🛠️',
+                    'title_en' => 'Dedicated Tech Specialists',
+                    'desc_en' => 'Direct access to experienced full-stack engineers and technical support for ongoing maintenance.'
+                ]
+            ];
+        }
+
         return [
             [
                 'icon' => '⚡',
@@ -173,30 +215,56 @@ class ContentGenerator
             [
                 'icon' => '🔒',
                 'title_en' => '100% Secure & Compliant',
-                'desc_en' => 'All documents and filings comply with the latest government regulations and legal frameworks.'
+                'desc_en' => 'All documentation and filings comply with the latest regulatory frameworks and standards.'
             ],
             [
-                'icon' => '👨‍⚖️',
-                'title_en' => 'Expert Assistance',
-                'desc_en' => 'Guided by senior CAs, CSs, and Lawyers every step of the way to guarantee accuracy.'
+                'icon' => '👨‍💼',
+                'title_en' => 'Dedicated Expert Support',
+                'desc_en' => 'Guided by seasoned industry professionals every step of the way to guarantee accuracy.'
             ]
         ];
     }
 
     private static function generateFaqs($cat, $srv)
     {
+        $catLower = strtolower($cat);
+        $isTech = str_contains($catLower, 'tech') 
+            || str_contains($catLower, 'web') 
+            || str_contains($catLower, 'software') 
+            || str_contains($catLower, 'app') 
+            || str_contains($catLower, 'cloud') 
+            || str_contains($catLower, 'ai') 
+            || str_contains($catLower, 'developer');
+
+        if ($isTech) {
+            return [
+                [
+                    'q_en' => "What is the onboarding process for {$srv}?",
+                    'a_en' => "We begin with a brief technical discovery to understand your requirements, followed by architectural planning, milestone delivery, and comprehensive QA testing."
+                ],
+                [
+                    'q_en' => "How long does delivery take for {$srv}?",
+                    'a_en' => "Timelines depend on project scope and custom specifications. We provide a clear milestone roadmap upon initial technical consultation."
+                ],
+                [
+                    'q_en' => "Do you provide post-deployment maintenance and support?",
+                    'a_en' => "Yes, every tech deployment comes with dedicated post-launch support, monitoring, and regular maintenance assistance."
+                ]
+            ];
+        }
+
         return [
             [
                 'q_en' => "What documents are required for {$srv}?",
-                'a_en' => "The documentation varies slightly depending on your business type, but generally requires standard KYC (Aadhar, PAN), business address proof, and basic registration details. Our experts will provide a customized checklist once you begin."
+                'a_en' => "The documentation varies slightly depending on your business type, but generally requires standard KYC (Aadhaar, PAN), business address proof, and basic details. Our experts provide a customized checklist once you begin."
             ],
             [
                 'q_en' => "How long does the {$srv} process take?",
-                'a_en' => "We pride ourselves on speed. While government processing times may vary, our internal drafting and filing for {$srv} are usually completed within 24-48 hours of receiving your documents."
+                'a_en' => "We pride ourselves on speed. Our internal drafting and filings are expedited promptly upon receiving your details."
             ],
             [
                 'q_en' => "Are there any hidden charges?",
-                'a_en' => "No. Our pricing is completely transparent. The price you see includes professional fees. Any government fees or stamp duties will be communicated upfront before processing."
+                'a_en' => "No. Our pricing is completely transparent. The quote you receive includes all professional assistance without surprise fees."
             ]
         ];
     }

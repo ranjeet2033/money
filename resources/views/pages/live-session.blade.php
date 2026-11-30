@@ -6,20 +6,20 @@
 <div x-data="{ showBookingModal: {{ (session('booking_success') || $errors->any()) ? 'true' : 'false' }} }">
     <!-- HERO SECTION -->
     <x-inner-hero>
-        <div class="flex flex-col items-center justify-center text-center">
-            <div class="inline-flex items-center gap-2 bg-[#f5a623]/10 border border-[#f5a623]/30 rounded-full px-3 py-1.5 mb-5 w-fit select-none animate-pulse">
-                <span class="text-[10px] font-bold text-[#f5a623] uppercase tracking-widest flex items-center gap-1">
+        <div class="flex flex-col items-center justify-center text-center max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 bg-[#f5a623]/15 border border-[#f5a623]/35 rounded-full px-3 py-1 mb-2.5 sm:mb-4 w-fit select-none animate-pulse">
+                <span class="text-[9.5px] sm:text-[10px] font-extrabold text-[#f5a623] uppercase tracking-wider flex items-center gap-1">
                     <i class="fas fa-video mr-1"></i> LIVE 1-ON-1 EXPERT SESSION
                 </span>
             </div>
-            <h1 class="font-serif text-[36px] md:text-[52px] font-bold text-white leading-tight mb-4">
-                Complete Business Guide <br/> For Just <span class="text-[#f5a623]">₹99</span>
+            <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-2.5 sm:mb-4">
+                Complete Business Guide <br class="hidden sm:inline" /> For Just <span class="text-[#f5a623]">₹99</span>
             </h1>
-            <p class="text-[14px] md:text-[16px] text-gray-300 font-medium leading-relaxed max-w-[600px] mx-auto mb-8">
-                Don\'t know where to start? Pay just ₹99 and get a 30-minute live session with our top business experts. We\'ll give you a complete roadmap for registration, GST, and compliances.
+            <p class="text-xs sm:text-sm md:text-base text-gray-200 font-normal leading-relaxed max-w-[620px] mx-auto mb-4 sm:mb-6">
+                Don't know where to start? Pay just ₹99 and get a 30-minute live session with our top business experts. We'll give you a complete roadmap for registration, GST, and compliances.
             </p>
-            <button @click="showBookingModal = true" class="bg-[#f5a623] text-[#0d1b3e] px-8 py-4 rounded-xl font-bold text-lg hover:bg-[#c09435] transition-all shadow-lg hover:-translate-y-1 flex items-center gap-2">
-                Book Live Session Now - ₹99 <i class="fas fa-arrow-right text-sm"></i>
+            <button @click="showBookingModal = true" class="bg-[#f5a623] text-[#0d1b3e] px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-extrabold text-sm sm:text-base hover:bg-[#e0951b] transition-all shadow-lg hover:-translate-y-0.5 flex items-center gap-2">
+                Book Live Session Now - ₹99 <i class="fas fa-arrow-right text-xs"></i>
             </button>
         </div>
     </x-inner-hero>

@@ -36,18 +36,18 @@
 
 <!-- HERO SECTION -->
 <x-inner-hero>
-    <div class="flex flex-col items-center justify-center text-center">
-        <div class="inline-flex items-center gap-2 bg-[#f5a623]/10 border border-[#f5a623]/30 rounded-full px-3 py-1.5 mb-5 w-fit select-none">
-            <span class="text-[10px] font-bold text-[#f5a623] uppercase tracking-widest flex items-center gap-1">
+    <div class="flex flex-col items-center justify-center text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-[#f5a623]/15 border border-[#f5a623]/35 rounded-full px-3 py-1 mb-2.5 sm:mb-4 w-fit select-none">
+            <span class="text-[9.5px] sm:text-[10px] font-extrabold text-[#f5a623] uppercase tracking-wider flex items-center gap-1">
                 ONE-STOP SOLUTION FOR ALL GST COMPLIANCE & FILING
             </span>
         </div>
-        <h1 class="font-serif text-[36px] md:text-[52px] font-bold text-white leading-tight mb-4">
+        <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-2.5 sm:mb-4">
             Complete <span class="text-[#f5a623]">GST Compliance</span> & Advisory
         </h1>
-        <div class="mt-4 flex flex-col bg-white/10 border border-white/20 px-6 py-3 rounded-xl shadow-lg items-center">
-            <span class="text-[#f5a623] text-xl font-extrabold leading-none">Starting @ ₹499</span>
-            <span class="text-gray-300 text-[10px] uppercase tracking-wider font-semibold mt-1">100% Online & Hassle-Free</span>
+        <div class="mt-2 flex flex-col bg-white/10 backdrop-blur-md border border-white/20 px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl shadow-lg items-center">
+            <span class="text-[#f5a623] text-sm sm:text-base font-extrabold leading-none">Custom Quote on Enquiry</span>
+            <span class="text-gray-300 text-[9.5px] sm:text-[10px] uppercase tracking-wider font-semibold mt-1">100% Online & Hassle-Free</span>
         </div>
     </div>
 </x-inner-hero>

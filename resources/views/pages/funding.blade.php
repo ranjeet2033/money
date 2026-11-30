@@ -6,21 +6,21 @@
 <div x-data="{ modalOpen: false, selectedPlan: 'monthly' }">
 <!-- HERO SECTION -->
 <x-inner-hero>
-    <div class="flex flex-col items-center justify-center text-center">
-        <div class="inline-flex items-center gap-2 bg-[#f5a623]/10 border border-[#f5a623]/30 rounded-full px-3 py-1.5 mb-5 w-fit select-none">
-            <span class="text-[10px] font-bold text-[#f5a623] uppercase tracking-widest flex items-center gap-1">
+    <div class="flex flex-col items-center justify-center text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-[#f5a623]/15 border border-[#f5a623]/35 rounded-full px-3 py-1 mb-2.5 sm:mb-4 w-fit select-none">
+            <span class="text-[9.5px] sm:text-[10px] font-extrabold text-[#f5a623] uppercase tracking-wider flex items-center gap-1">
                 <i class="fas fa-rocket mr-1"></i> FUNDING & MENTORSHIP
             </span>
         </div>
-        <h1 class="font-serif text-[36px] md:text-[56px] font-bold text-white leading-tight mb-4">
-            Unlock <span class="text-[#f5a623]">Growth & Funding</span><br />for Your Startup
+        <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-2.5 sm:mb-4">
+            Unlock <span class="text-[#f5a623]">Growth & Funding</span><br class="hidden sm:inline" /> for Your Startup
         </h1>
-        <p class="text-[14px] md:text-[16px] text-gray-300 font-medium leading-relaxed max-w-[650px] mx-auto mb-6">
+        <p class="text-xs sm:text-sm md:text-base text-gray-200 font-normal leading-relaxed max-w-[650px] mx-auto mb-4 sm:mb-6">
             Connect directly with Venture Capitalists, get help with Government Grants, secure Business Loans, and receive expert Mentorship to scale your business.
         </p>
         
-        <div class="flex flex-wrap gap-4 justify-center">
-            <a href="{{ route('funding.index') }}" class="bg-[#D4A843] text-[#0B1F3A] px-8 py-3.5 rounded-xl font-extrabold text-sm hover:bg-[#E8B96A] transition-all shadow-lg hover:-translate-y-0.5 inline-flex items-center gap-2">
+        <div class="flex flex-wrap gap-3 justify-center">
+            <a href="{{ route('funding.index') }}" class="bg-[#f5a623] text-[#0d1b3e] px-6 sm:px-8 py-3 sm:py-3.5 rounded-xl font-extrabold text-xs sm:text-sm hover:bg-[#e0951b] transition-all shadow-lg hover:-translate-y-0.5 inline-flex items-center gap-2">
                 <i class="fas fa-search-dollar"></i> Browse Funding Opportunities Directory ➔
             </a>
         </div>

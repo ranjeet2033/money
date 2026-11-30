@@ -36,28 +36,28 @@
 
 <!-- HERO SECTION -->
 <x-inner-hero>
-    <div class="flex flex-col items-center justify-center text-center">
-        <div class="inline-flex items-center gap-2 bg-[#f5a623]/10 border border-[#f5a623]/30 rounded-full px-3 py-1.5 mb-5 w-fit select-none">
-            <span class="text-[10px] font-bold text-[#f5a623] uppercase tracking-widest flex items-center gap-1">
+    <div class="flex flex-col items-center justify-center text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 bg-[#f5a623]/15 border border-[#f5a623]/35 rounded-full px-3 py-1 mb-2.5 sm:mb-4 w-fit select-none">
+            <span class="text-[9.5px] sm:text-[10px] font-extrabold text-[#f5a623] uppercase tracking-wider flex items-center gap-1">
                 PROTECT YOUR BRAND WITH TRADEMARK REGISTRATION
             </span>
         </div>
-        <h1 class="font-serif text-[36px] md:text-[56px] font-bold text-white leading-tight mb-4">
+        <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-2.5 sm:mb-4">
             Protect Your <span class="text-[#f5a623]">Brand Identity</span>
         </h1>
         
-        <div class="flex flex-wrap justify-center gap-4 mt-2">
-            <div class="flex flex-col items-center bg-white/10 border border-white/20 px-5 py-2.5 rounded-xl">
-                <span class="text-[#f5a623] font-bold text-lg">Starting @ ₹2,999</span>
-                <span class="text-[9px] text-gray-300 uppercase tracking-wider font-semibold">Government & Legal Fee Included</span>
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-4 mt-2">
+            <div class="flex flex-col items-center bg-white/10 backdrop-blur-md border border-white/20 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl">
+                <span class="text-[#f5a623] font-bold text-xs sm:text-base">Custom Quote on Enquiry</span>
+                <span class="text-[8.5px] sm:text-[9.5px] text-gray-300 uppercase tracking-wider font-semibold">Government & Legal Fee Included</span>
             </div>
-            <div class="flex flex-col items-center bg-white/10 border border-white/20 px-5 py-2.5 rounded-xl">
-                <span class="text-white font-bold text-lg">Same Day Filing</span>
-                <span class="text-[9px] text-gray-300 uppercase tracking-wider font-semibold">Instant ™ Symbol Usage</span>
+            <div class="flex flex-col items-center bg-white/10 backdrop-blur-md border border-white/20 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl">
+                <span class="text-white font-bold text-xs sm:text-base">Same Day Drafting</span>
+                <span class="text-[8.5px] sm:text-[9.5px] text-gray-300 uppercase tracking-wider font-semibold">Instant ™ Symbol Usage</span>
             </div>
-            <div class="flex flex-col items-center bg-white/10 border border-white/20 px-5 py-2.5 rounded-xl">
-                <span class="text-white font-bold text-lg">100% Online Process</span>
-                <span class="text-[9px] text-gray-300 uppercase tracking-wider font-semibold">Expert Attorney Guidance</span>
+            <div class="flex flex-col items-center bg-white/10 backdrop-blur-md border border-white/20 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl">
+                <span class="text-white font-bold text-xs sm:text-base">100% Online Process</span>
+                <span class="text-[8.5px] sm:text-[9.5px] text-gray-300 uppercase tracking-wider font-semibold">Expert Attorney Guidance</span>
             </div>
         </div>
     </div>

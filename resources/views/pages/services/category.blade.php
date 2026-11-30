@@ -76,21 +76,21 @@
 <x-inner-hero>
     <div class="flex flex-col items-center justify-center text-center max-w-4xl mx-auto">
         <!-- Top pill badge -->
-        <div class="inline-flex items-center gap-2 bg-[#D4A843]/10 border border-[#D4A843]/30 rounded-full px-3.5 py-1.5 mb-5 select-none">
+        <div class="inline-flex items-center gap-2 bg-[#f5a623]/15 border border-[#f5a623]/35 rounded-full px-3 py-1 mb-2.5 sm:mb-4 select-none">
             <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4A843] opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#D4A843]"></span>
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f5a623] opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2 w-2 bg-[#f5a623]"></span>
             </span>
-            <span class="text-[10px] font-bold text-[#D4A843] uppercase tracking-widest flex items-center gap-1">
+            <span class="text-[9.5px] sm:text-[10px] font-extrabold text-[#f5a623] uppercase tracking-wider flex items-center gap-1">
                 {{ $category->services->count() }} SERVICES AVAILABLE
             </span>
         </div>
 
-        <h1 class="font-serif text-[36px] md:text-[54px] font-extrabold text-white leading-[1.15] mb-4">
-            <span class="text-[#D4A843]">{{ $category->name }}</span> Solutions
+        <h1 class="font-serif text-2xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight mb-2.5 sm:mb-4">
+            <span class="text-[#f5a623]">{{ $category->name }}</span> Solutions
         </h1>
-        <p class="text-[14px] md:text-[16px] text-gray-300 font-medium leading-relaxed max-w-[600px]">
-            Explore our comprehensive range of {{ strtolower($category->name) }} services tailored for your business needs. Fast, secure, and 100% compliant.
+        <p class="text-xs sm:text-sm md:text-base text-gray-200 font-normal leading-relaxed max-w-[620px]">
+            Explore our comprehensive range of {{ strtolower($category->name) }} services tailored for your business needs. Fast, reliable, and 100% transparent.
         </p>
     </div>
 </x-inner-hero>

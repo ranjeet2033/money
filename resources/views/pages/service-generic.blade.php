@@ -41,39 +41,50 @@
 </div>
 
 <x-inner-hero>
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-[48px] items-center">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-12 items-center">
         <!-- Hero Content -->
         <div class="flex flex-col z-20 text-left">
-            <div class="inline-flex items-center gap-2 bg-[#f5a623]/10 border border-[#f5a623]/30 rounded-full px-3 py-1.5 mb-5 w-fit select-none">
-                <span class="text-[10px] font-bold text-[#f5a623] uppercase tracking-widest flex items-center gap-1">
+            <div class="inline-flex items-center gap-1.5 bg-[#f5a623]/15 border border-[#f5a623]/35 rounded-full px-2.5 py-1 mb-2.5 sm:mb-4 w-fit select-none">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#f5a623] animate-pulse"></span>
+                <span class="text-[9.5px] sm:text-[10px] font-extrabold text-[#f5a623] uppercase tracking-wider">
                     {{ strtoupper($category['name']) }}
                 </span>
             </div>
 
-            <h1 class="text-[36px] md:text-[52px] font-bold text-white leading-[1.15] mb-6 font-serif">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight mb-2.5 sm:mb-4 font-serif">
                 {{ $service['name_en'] }}
             </h1>
             
-            <div class="text-[15px] md:text-[16px] text-gray-300 mb-8 font-medium leading-relaxed max-w-[520px]">
+            <div class="text-xs sm:text-sm md:text-base text-gray-200 mb-4 sm:mb-5 font-normal leading-relaxed max-w-[540px]">
                 {!! $content['description'] !!}
             </div>
             
-            <div class="flex flex-wrap items-center gap-3 mb-6">
-                <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-2.5">
-                    <div class="text-gray-300 text-[10px] uppercase font-bold tracking-wider mb-0.5">Pricing</div>
-                    <div class="text-[#f5a623] text-[18px] font-extrabold leading-none">Custom Quote on Enquiry</div>
+            <div class="grid grid-cols-2 gap-2 sm:gap-3 mb-4 sm:mb-6 max-w-[520px]">
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-2.5 sm:p-3 flex items-center gap-2.5">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#f5a623]/20 flex items-center justify-center text-[#f5a623] shrink-0 text-xs sm:text-sm">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-gray-300 text-[8.5px] sm:text-[9.5px] uppercase font-bold tracking-wider leading-none mb-0.5">Pricing</div>
+                        <div class="text-[#f5a623] text-[11.5px] sm:text-sm font-extrabold truncate">Quote on Enquiry</div>
+                    </div>
                 </div>
-                <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-2.5">
-                    <div class="text-gray-300 text-[10px] uppercase font-bold tracking-wider mb-0.5">Execution & Support</div>
-                    <div class="text-emerald-400 text-[18px] font-extrabold leading-none">Dedicated Specialist</div>
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-2.5 sm:p-3 flex items-center gap-2.5">
+                    <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0 text-xs sm:text-sm">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-gray-300 text-[8.5px] sm:text-[9.5px] uppercase font-bold tracking-wider leading-none mb-0.5">Support</div>
+                        <div class="text-emerald-400 text-[11.5px] sm:text-sm font-extrabold truncate">Dedicated Expert</div>
+                    </div>
                 </div>
             </div>
         </div>
         
         <!-- Hero Callback Form -->
-        <div class="mt-8 lg:mt-0 bg-white rounded-2xl shadow-2xl p-6 md:p-8 border-t-4 border-[#f5a623] relative z-10 w-full max-w-[440px] mx-auto lg:ml-auto">
-            <h3 class="text-[20px] md:text-[24px] font-bold text-[#0d1b3e] mb-1 font-serif leading-tight">Get Free Consultation</h3>
-            <p class="text-gray-500 text-xs mb-6">Talk with our Incorporation Specialists today.</p>
+        <div class="mt-4 sm:mt-6 lg:mt-0 bg-white rounded-2xl shadow-2xl p-4 sm:p-6 md:p-8 border-t-4 border-[#f5a623] relative z-10 w-full max-w-full sm:max-w-[440px] mx-auto lg:ml-auto">
+            <h3 class="text-xl md:text-2xl font-bold text-[#0d1b3e] mb-1 font-serif leading-tight">Get Free Consultation</h3>
+            <p class="text-gray-500 text-xs mb-4 sm:mb-6">Talk with our Dedicated Specialists today.</p>
 
             @if(session('callback_success'))
                 <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-center my-4 animate-fadeIn">
